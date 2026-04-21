@@ -8,10 +8,10 @@ use Inertia\Inertia;
 
 class GenreController extends Controller
 {
-    public function index() {
-        $genre = new Genre();
+    public function index()
+    {
         return Inertia::render('genres', [
-            'genres' => $genre->getGenres(),
+            'genres' => Genre::all()
         ]);
     }
 }
