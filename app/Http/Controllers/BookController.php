@@ -8,9 +8,10 @@ use App\Models\Book;
 
 class BookController extends Controller
 {
-    public function index() {
-        $book = new Book();
-        $books = $book->getBooks();
-        return Inertia::render('books', ['books' => $books]);
+    public function index()
+    {
+        return Inertia::render('books', [
+            'books' => Book::all(),
+        ]);
     }
 }

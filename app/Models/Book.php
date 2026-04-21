@@ -163,7 +163,8 @@ class Book extends Model
         ],
     ];
 
-    public function getBooks() {
+    public function getBooks()
+    {
         return $this->books;
     }
 }
