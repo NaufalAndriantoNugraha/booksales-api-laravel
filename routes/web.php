@@ -16,9 +16,9 @@ Route::middleware(['auth'])->group(function () {
     })->name('dashboard');
 });
 
-Route::get('/books', [BookController::class, 'index']);
-Route::get('/genres', [GenreController::class, 'index']);
-Route::get('/authors', [AuthorController::class, 'index']);
+// Route::get('/books', [BookController::class, 'index']);
+// Route::get('/genres', [GenreController::class, 'index']);
+// Route::get('/authors', [AuthorController::class, 'index']);
 
-require __DIR__.'/settings.php';
-require __DIR__.'/auth.php';
+require __DIR__ . '/settings.php';
+require __DIR__ . '/auth.php';

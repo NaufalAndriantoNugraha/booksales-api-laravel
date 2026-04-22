@@ -11,8 +11,10 @@ class AuthorController extends Controller
 {
     public function index()
     {
-        return Inertia::render('author', [
-            'authors' => Author::All(),
-        ]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Get all resources',
+            'data' => Author::all(),
+        ], 200);
     }
 }

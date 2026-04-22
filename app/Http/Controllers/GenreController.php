@@ -10,8 +10,13 @@ class GenreController extends Controller
 {
     public function index()
     {
-        return Inertia::render('genres', [
-            'genres' => Genre::all()
-        ]);
+        // return Inertia::render('genres', [
+        //     'genres' => Genre::all()
+        // ]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Get all resources',
+            'data' => Genre::all(),
+        ], 200);
     }
 }
