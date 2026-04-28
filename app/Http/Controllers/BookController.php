@@ -111,8 +111,8 @@ class BookController extends Controller
         if ($request->hasFile('cover_photos')) {
             $image = $request->file('cover_photos');
             $image->store('books', 'public');
-            if ($book->cover_photos) {
-                Storage::disk('public')->delete('books/' . $book->cover_photo);
+            if ($book->cover_photoss) {
+                Storage::disk('public')->delete('books/' . $book->cover_photos);
             }
             $data['cover_photos'] = $image->hashName();
         }
