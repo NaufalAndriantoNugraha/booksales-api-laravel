@@ -78,4 +78,71 @@ class AuthController extends Controller
             ], 500);
         }
     }
+
+    public function users(Request $request)
+    {
+        $search = $request->search;
+
+        $users = User::when($search, function ($query) use ($search) {
+            $query->where('name', 'like', "%{$search}%")
+                ->orWhere('email', 'like', "%{$search}%");
+        })->latest()->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $users
+        ]);
+    }
+
+    public function admins(Request $request)
+    {
+        // $search = $request->search;
+
+        // $admins = User::where('role', 'admin')
+        //     ->when($search, function ($query) use ($search) {
+        //         $query->where(function ($q) use ($search) {
+        //             $q->where('name', 'like', "%{$search}%")
+        //                 ->orWhere('email', 'like', "%{$search}%");
+        //         });
+        //     })
+        //     ->latest()
+        //     ->get();
+
+        $search = $request->query('search');
+
+        $admins = User::where('role', 'admin')
+            ->when($request->filled('search'), function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $admins
+        ]);
+    }
+
+    public function customers(Request $request)
+    {
+        $search = $request->search;
+
+        $customers = User::where('role', 'customer')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $customers
+        ]);
+    }
 }

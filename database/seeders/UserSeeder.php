@@ -13,18 +13,31 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin',
-            'email' => 'admin@service.com',
-            'password' => bcrypt('password_admin'),
-            'role' => 'admin',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@service.com'],
+            [
+                'name' => 'Admin',
+                'password' => bcrypt('password_admin'),
+                'role' => 'admin',
+            ]
+        );
 
-        User::create([
-            'name' => 'Customer',
-            'email' => 'customer@service.com',
-            'password' => bcrypt('password_customer'),
-            'role' => 'customer',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'email@service.com'],
+            [
+                'name' => 'Naufal Andrianto Nugraha',
+                'password' => bcrypt('naufal123456'),
+                'role' => 'admin',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'customer@service.com'],
+            [
+                'name' => 'Customer',
+                'password' => bcrypt('password_customer'),
+                'role' => 'customer',
+            ]
+        );
     }
 }

@@ -43,4 +43,8 @@ Route::middleware(['auth:api', 'role:admin'])->group(function () {
     Route::post('/authors', [AuthorController::class, 'store']);
     Route::post('/authors/{id}', [AuthorController::class, 'update']);
     Route::delete('/authors/{id}', [AuthorController::class, 'destroy']);
+
+    Route::get('/users', [AuthController::class, 'users']);
+    Route::get('/users/admins', [AuthController::class, 'admins']);
+    Route::get('/users/customers', [AuthController::class, 'customers']);
 });
